@@ -1,0 +1,42 @@
+@model qlsv.Models.GiangVien
+
+@{
+    ViewData["Title"] = "Chi tiết giảng viên";
+}
+
+<div class="container py-4">
+
+    <h2 class="fw-bold text-info mb-3">
+        👁️ Chi tiết giảng viên
+    </h2>
+
+    <div class="card shadow-sm rounded-4 p-4">
+
+        <dl class="row">
+            <dt class="col-sm-3 text-secondary">Mã GV</dt>
+            <dd class="col-sm-9">@Model.MaGV</dd>
+
+            <dt class="col-sm-3 text-secondary">Họ tên</dt>
+            <dd class="col-sm-9">@Model.HoTen</dd>
+
+            <dt class="col-sm-3 text-secondary">Email</dt>
+            <dd class="col-sm-9">@Model.Email</dd>
+
+            <dt class="col-sm-3 text-secondary">SĐT</dt>
+            <dd class="col-sm-9">@Model.SDT</dd>
+
+            <dt class="col-sm-3 text-secondary">Khoa Viện</dt>
+            <dd class="col-sm-9">@Model.KhoaVien?.TenKhoaVien</dd>
+        </dl>
+
+        <a asp-action="Edit" asp-route-id="@Model.MaGV" class="btn btn-warning rounded-pill px-4 me-2">
+            <i class="bi bi-pencil-square"></i> Sửa
+        </a>
+
+        <a asp-action="Index" class="btn btn-secondary rounded-pill px-4">
+            <i class="bi bi-arrow-left"></i> Quay lại
+        </a>
+
+    </div>
+
+</div>

@@ -1,0 +1,37 @@
+@using qlsv.Models;
+@model IList<NganhModel>
+@{
+    ViewData["Title"] = "Danh sách Khoa/Viện";
+}
+
+<h2>@ViewData["Title"]</h2>
+<div class="container py-4">
+    <h2 class="mb-4">Danh sách ngành</h2>
+
+    <a class="btn btn-primary mb-3" href="/Nganh/Create">+ Thêm ngành mới</a>
+
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Mã ngành</th>
+                <th>Tên ngành</th>
+                <th>Khoa viện</th>
+                <th width="160px">Thao tác</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.MaNganh</td>
+                <td>@item.TenNganh</td>
+                <td>@item.KhoaVien?.TenKhoaVien</td>
+                <td>
+                    <a class="btn btn-warning btn-sm" href="/Nganh/Edit/@item.MaNganh">Sửa</a>
+                    <a class="btn btn-danger btn-sm" href="/Nganh/Delete/@item.MaNganh">Xóa</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

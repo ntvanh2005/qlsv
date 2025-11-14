@@ -1,0 +1,29 @@
+@model qlsv.Models.KhoaVien
+
+@{
+    ViewData["Title"] = "Sửa Khoa/Viện";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="MaKhoaVien" />
+
+    <div class="mb-3">
+        <label class="form-label">Tên Khoa</label>
+        <input asp-for="TenKhoaVien" class="form-control" />
+        <span asp-validation-for="TenKhoaVien" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Mô tả</label>
+        <textarea asp-for="MoTa" class="form-control"></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-success">Lưu</button>
+    <a asp-action="Index" class="btn btn-secondary">Hủy</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

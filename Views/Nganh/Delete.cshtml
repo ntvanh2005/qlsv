@@ -1,0 +1,14 @@
+@model qlsv.Models.NganhModel
+
+<div class="container py-4">
+    <h2 class="mb-4">Xác nhận xóa ngành</h2>
+
+    <p><b>Tên ngành:</b> @Model.TenNganh</p>
+    <p><b>Khoa viện:</b> @Model.KhoaVien?.TenKhoaVien</p>
+
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="MaNganh" />
+        <button type="submit" class="btn btn-danger">Xóa</button>
+        <a href="/Nganh/Index" class="btn btn-secondary">Hủy</a>
+    </form>
+</div>

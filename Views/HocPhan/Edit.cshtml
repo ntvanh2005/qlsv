@@ -1,0 +1,41 @@
+@model HocPhan
+
+<div class="container py-4">
+
+    <h2 class="fw-bold text-warning mb-4">✏ Cập nhật học phần</h2>
+
+    <div class="card shadow-sm rounded-4">
+        <div class="card-body">
+
+            <form asp-action="Edit" class="row g-3">
+
+                <input type="hidden" asp-for="MaHP" />
+
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Tên học phần</label>
+                    <input asp-for="TenHP" class="form-control" />
+                    <span asp-validation-for="TenHP" class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Số tín chỉ</label>
+                    <input asp-for="SoTinChi" class="form-control" />
+                    <span asp-validation-for="SoTinChi" class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Mã khoa viện</label>
+                    <input asp-for="MaKhoaVien" class="form-control" />
+                    <span asp-validation-for="MaKhoaVien" class="text-danger small"></span>
+                </div>
+
+                <div class="mt-3">
+                    <button class="btn btn-primary px-4">💾 Lưu</button>
+                    <a asp-action="Index" class="btn btn-secondary px-4">⬅ Quay lại</a>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+</div>

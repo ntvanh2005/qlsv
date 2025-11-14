@@ -1,0 +1,13 @@
+@model IList<ThongBao>
+
+<div class="dropdown-menu dropdown-menu-end bg-light border-0 rounded-0 rounded-bottom m-0">
+@foreach(var tb in Model)
+{
+    <a class="dropdown-item">
+        <h6 class="fw-normal mb-0">@tb.TieuDe</h6>
+        <small>@tb.NgayDang.ToString("dd/MM/yyyy HH:mm")</small>
+    </a>
+    <hr class="dropdown-divider">
+}
+<a href="#" class="dropdown-item text-center">Xem tất cả</a>
+</div>

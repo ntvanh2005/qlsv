@@ -1,0 +1,48 @@
+@model BaiTap
+
+@{
+    ViewData["Title"] = "Chi tiết bài tập";
+}
+
+<div class="container py-4">
+
+    <h2 class="fw-bold text-primary mb-4">📘 Chi tiết bài tập</h2>
+
+    <div class="card shadow-sm border-0 rounded-4">
+        <div class="card-body p-4">
+
+            <h4 class="text-secondary fw-bold mb-3">@Model.TenBT</h4>
+
+            <ul class="list-group list-group-flush mb-4">
+                <li class="list-group-item">
+                    <strong>Mã bài tập:</strong> @Model.MaBT
+                </li>
+
+                <li class="list-group-item">
+                    <strong>Nội dung:</strong>
+                    <div class="mt-1">@Model.NoiDung</div>
+                </li>
+
+                <li class="list-group-item">
+                    <strong>Hạn nộp:</strong> @Model.HanNop?.ToString("dd/MM/yyyy")
+                </li>
+
+                <li class="list-group-item">
+                    <strong>Mã lớp học phần:</strong> @Model.MaLHP
+                </li>
+            </ul>
+
+            <div class="d-flex gap-2">
+                <a asp-action="Edit" asp-route-id="@Model.MaBT" class="btn btn-warning px-4">
+                    ✏ Sửa
+                </a>
+
+                <a asp-action="Index" class="btn btn-secondary px-4">
+                    ← Quay lại
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+</div>

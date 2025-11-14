@@ -1,0 +1,78 @@
+@model IEnumerable<BaiTap>
+
+@{
+    ViewData["Title"] = "Danh sách bài tập";
+}
+
+<div class="container py-4">
+
+    <h2 class="fw-bold text-primary mb-4">📚 Danh sách bài tập</h2>
+
+    <!-- FORM TÌM KIẾM -->
+    <form method="get" asp-action="Index" class="mb-3">
+        <div class="input-group">
+            <input type="text"
+                   name="searchString"
+                   value="@ViewBag.SearchString"
+                   class="form-control"
+                   placeholder="Tìm theo tên bài tập hoặc mã..." />
+
+            <button class="btn btn-primary">
+                🔍 Tìm
+            </button>
+
+            <a asp-action="Index" class="btn btn-secondary">
+                ❌ Xóa tìm
+            </a>
+        </div>
+    </form>
+
+    <div class="mb-3">
+        <a asp-action="Create" class="btn btn-success px-4">
+            ➕ Thêm bài tập
+        </a>
+    </div>
+
+    <!-- BẢNG DANH SÁCH -->
+    <div class="card shadow-sm rounded-4 border-0">
+        <div class="card-body p-3">
+
+            <table class="table table-bordered table-hover align-middle">
+                <thead class="table-primary">
+                    <tr>
+                        <th>Mã BT</th>
+                        <th>Tên bài tập</th>
+                        <th>Hạn nộp</th>
+                        <th>Mã LHP</th>
+                        <th style="width:150px;">Chức năng</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.MaBT</td>
+                        <td>@item.TenBT</td>
+                        <td>@item.HanNop?.ToString("dd/MM/yyyy")</td>
+                        <td>@item.MaLHP</td>
+
+                        <td class="text-center">
+                            <a asp-action="Details" asp-route-id="@item.MaBT"
+                               class="btn btn-info btn-sm text-white">👁</a>
+
+                            <a asp-action="Edit" asp-route-id="@item.MaBT"
+                               class="btn btn-warning btn-sm">✏</a>
+
+                            <a asp-action="Delete" asp-route-id="@item.MaBT"
+                               class="btn btn-danger btn-sm">🗑</a>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+
+</div>

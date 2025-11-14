@@ -1,0 +1,38 @@
+@using qlsv.Models;
+@model List<ThongBao>
+
+<div class="container mt-3">
+    <h3><b>📢 Thông Báo</b></h3>
+
+    <table class="table table-bordered table-hover mt-3" style="font-size:14px;">
+        <thead class="table-light">
+            <tr>
+                <th>STT</th>
+                <th>Tiêu đề</th>
+                <th>Nội dung</th>
+                <th>Ngày đăng</th>
+                <th>Người đăng</th>
+                <th style="width: 70px; text-align:center;">Xóa</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var (tb, i) in Model.Select((tb, idx) => (tb, idx)))
+            {
+                <tr>
+                    <td>@(i + 1)</td>
+                    <td>@tb.TieuDe</td>
+                    <td>@tb.NoiDung</td>
+                    <td>@tb.NgayDang.ToString("dd/MM/yyyy")</td>
+                    <td>@tb.NguoiDang</td>
+                    <td class="text-center">
+                        <a href="/ThongBao/Delete?id=@tb.MaTB" 
+                           class="btn btn-danger btn-sm"
+                           onclick="return confirm('Bạn có chắc muốn xóa thông báo này?');">
+                            Xóa
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,46 @@
+@model qlsv.Models.LopHocPhan
+
+<div class="container py-4">
+    <div class="card shadow-lg rounded-4 border-0" style="background-color:#fff0f5;">
+        <div class="card-body">
+            <h3 class="text-center text-primary mb-4 fw-bold">➕ Thêm lớp học phần</h3>
+
+            <form asp-action="Create" method="post">
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Mã lớp học phần</label>
+                        <input asp-for="MaLHP" class="form-control rounded-pill" required />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Mã học phần</label>
+                        <input asp-for="MaHP" class="form-control rounded-pill" />
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Mã giảng viên</label>
+                        <input asp-for="MaGV" class="form-control rounded-pill" />
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold">Học kỳ</label>
+                        <input asp-for="HocKy" class="form-control rounded-pill" />
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold">Năm học</label>
+                        <input asp-for="NamHoc" class="form-control rounded-pill" />
+                    </div>
+                </div>
+
+                <div class="text-center mt-4">
+                    <button type="submit" class="btn btn-success rounded-pill px-4 me-2">
+                        <i class="bi bi-check-circle"></i> Lưu
+                    </button>
+                    <a asp-action="Index" class="btn btn-secondary rounded-pill px-4">
+                        <i class="bi bi-arrow-left-circle"></i> Quay lại
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

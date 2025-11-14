@@ -1,0 +1,38 @@
+@model SinhVien
+
+@{
+    ViewData["Title"] = "Xóa sinh viên";
+}
+
+<div class="container py-4">
+    <h2 class="fw-bold text-danger mb-4">
+        🗑️ Xóa sinh viên
+    </h2>
+
+    <div class="card shadow-sm rounded-4 border-0">
+        <div class="card-body">
+
+            <p>Bạn có chắc chắn muốn xóa sinh viên sau?</p>
+
+            <ul class="list-group mb-3">
+                <li class="list-group-item"><b>Mã SV:</b> @Model.MaSV</li>
+                <li class="list-group-item"><b>Họ tên:</b> @Model.HoTen</li>
+                <li class="list-group-item"><b>Email:</b> @Model.Email</li>
+                <li class="list-group-item"><b>Lớp:</b> @Model.MaLop</li>
+            </ul>
+
+            <form asp-action="Delete">
+                <input type="hidden" asp-for="MaSV" />
+
+                <button type="submit" class="btn btn-danger rounded-pill px-4">
+                    <i class="bi bi-trash"></i> Xóa
+                </button>
+
+                <a asp-action="Index" class="btn btn-secondary rounded-pill px-4 ms-2">
+                    <i class="bi bi-arrow-left"></i> Hủy
+                </a>
+            </form>
+
+        </div>
+    </div>
+</div>

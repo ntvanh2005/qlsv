@@ -1,0 +1,35 @@
+@model SinhVien
+
+@{
+    ViewData["Title"] = "Chi tiết sinh viên";
+}
+
+<div class="container py-4">
+    <h2 class="fw-bold text-primary mb-4">
+        📘 Chi tiết sinh viên
+    </h2>
+
+    <div class="card shadow-sm rounded-4 border-0">
+        <div class="card-body">
+
+            <ul class="list-group mb-3">
+                <li class="list-group-item"><b>Mã SV:</b> @Model.MaSV</li>
+                <li class="list-group-item"><b>Họ tên:</b> @Model.HoTen</li>
+                <li class="list-group-item"><b>Ngày sinh:</b> @Model.NgaySinh.ToString("dd/MM/yyyy")</li>
+                <li class="list-group-item"><b>Giới tính:</b> @Model.GioiTinh</li>
+                <li class="list-group-item"><b>Email:</b> @Model.Email</li>
+                <li class="list-group-item"><b>SĐT:</b> @Model.SDT</li>
+                <li class="list-group-item"><b>Mã lớp:</b> @Model.MaLop</li>
+            </ul>
+
+            <a asp-action="Edit" asp-route-id="@Model.MaSV" class="btn btn-warning rounded-pill px-4">
+                <i class="bi bi-pencil-square"></i> Sửa
+            </a>
+
+            <a asp-action="Index" class="btn btn-secondary rounded-pill px-4 ms-2">
+                <i class="bi bi-arrow-left"></i> Quay lại
+            </a>
+
+        </div>
+    </div>
+</div>

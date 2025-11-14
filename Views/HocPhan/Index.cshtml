@@ -1,0 +1,64 @@
+@model IEnumerable<HocPhan>
+
+@{
+    ViewData["Title"] = "Danh sách học phần";
+}
+
+<div class="container py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold text-primary">📚 Danh sách học phần</h2>
+
+        <a asp-action="Create" class="btn btn-success shadow-sm">
+            ➕ Thêm học phần
+        </a>
+    </div>
+
+    <!-- Search box -->
+    <form method="get" asp-action="Index" class="input-group mb-4 w-50">
+        <input type="text" class="form-control" name="searchString"
+               placeholder="🔍 Tìm theo mã hoặc tên học phần..."
+               value="@ViewBag.SearchString" />
+
+        <button class="btn btn-primary">Tìm</button>
+    </form>
+
+    <div class="card shadow-sm rounded-4">
+        <div class="card-body p-0">
+            <table class="table table-hover mb-0">
+                <thead class="table-primary">
+                    <tr>
+                        <th>Mã HP</th>
+                        <th>Tên học phần</th>
+                        <th>Số tín chỉ</th>
+                        <th>Mã khoa viện</th>
+                        <th class="text-center">Chức năng</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.MaHP</td>
+                            <td>@item.TenHP</td>
+                            <td>@item.SoTinChi</td>
+                            <td>@item.MaKhoaVien</td>
+                            <td class="text-center">
+                                <a asp-action="Details" asp-route-id="@item.MaHP"
+                                   class="btn btn-info btn-sm me-1 shadow-sm">👁 Xem</a>
+
+                                <a asp-action="Edit" asp-route-id="@item.MaHP"
+                                   class="btn btn-warning btn-sm me-1 shadow-sm">✏ Sửa</a>
+
+                                <a asp-action="Delete" asp-route-id="@item.MaHP"
+                                   class="btn btn-danger btn-sm shadow-sm">🗑 Xóa</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
